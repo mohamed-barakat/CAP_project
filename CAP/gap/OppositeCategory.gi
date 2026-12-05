@@ -261,6 +261,10 @@ BindGlobal( "CAP_INTERNAL_INSTALL_OPPOSITE_ADDS_FROM_CATEGORY",
                     
                     return Concatenation( "List( ", argument_name, ", x -> MorphismDatum( cat, x ) )" );
                     
+                elif filter = "list_of_pairs_o_morphisms" then
+                    
+                    return Concatenation( "List( ", argument_name, ", x -> Pair( MorphismDatum( cat, x[1] ), MorphismDatum( cat, x[2] ) ) )" );
+                    
                 elif filter = "list_of_integers_and_list_of_morphisms" then
                     
                     return Concatenation( "Pair( ", argument_name, "[1], List( ", argument_name, "[2], x -> MorphismDatum( cat, x ) ) )" );
@@ -337,6 +341,10 @@ BindGlobal( "CAP_INTERNAL_INSTALL_OPPOSITE_ADDS_FROM_CATEGORY",
             elif return_type = "list_of_morphisms" then
                 
                 return_statement := "return List( result, mor -> MorphismConstructor( cat, ObjectConstructor( cat, Range( mor ) ), mor, ObjectConstructor( cat, Source( mor ) ) ) );";
+                
+            elif return_type = "list_of_pairs_of_morphisms" then
+                
+                return_statement := "return List( result, pair -> Pair( MorphismConstructor( cat, ObjectConstructor( cat, Range( pair[1] ) ), pair[1], ObjectConstructor( cat, Source( pair[1] ) ) ), MorphismConstructor( cat, ObjectConstructor( cat, Range( pair[2] ) ), pair[2], ObjectConstructor( cat, Source( pair[2] ) ) ) ) );";
                 
             elif return_type = "list_of_objects" then
                 

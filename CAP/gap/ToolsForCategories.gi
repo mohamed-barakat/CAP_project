@@ -146,6 +146,10 @@ InstallGlobalFunction( "CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING", function ( stri
         
         return CapJitDataTypeOfListOf( CapJitDataTypeOfMorphismOfCategory( category ) );
         
+    elif string = "list_of_pairs_of_morphisms" then
+        
+        return CapJitDataTypeOfListOf( CapJitDataTypeOfNTupleOf( 2, CapJitDataTypeOfMorphismOfCategory( category ), CapJitDataTypeOfMorphismOfCategory( category ) ) );
+        
     elif string = "list_of_lists_of_morphisms" then
         
         return CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( CapJitDataTypeOfMorphismOfCategory( category ) ) );

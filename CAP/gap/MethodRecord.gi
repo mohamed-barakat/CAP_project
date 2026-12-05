@@ -47,7 +47,7 @@ SetOfGeneratingMorphismsOfCategory := rec(
 
 SetOfGeneratingRelationsOfCategory := rec(
   filter_list := [ "category" ],
-  return_type := "list_of_lists_of_morphisms",
+  return_type := "list_of_pairs_of_morphisms",
   dual_operation := "SetOfGeneratingRelationsOfCategory",
 ),
 
