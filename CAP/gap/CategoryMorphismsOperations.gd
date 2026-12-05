@@ -986,18 +986,24 @@ DeclareAttribute( "SetOfGeneratingRelations", IsCapCategory );
 
 CapJitAddTypeSignature( "SetOfGeneratingRelations", [ IsCapCategory ],
   function ( input_types )
-
-    return CapJitDataTypeOfListOf( CapJitDataTypeOfNTupleOf( 2, CapJitDataTypeOfMorphismOfCategory( input_types[1].category ) ) );
-
+    local mor;
+    
+    mor := CapJitDataTypeOfMorphismOfCategory( input_types[1].category );
+    
+    return CapJitDataTypeOfListOf( CapJitDataTypeOfNTupleOf( 2, mor, mor ) );
+    
 end );
 
 DeclareAttribute( "SetOfGeneratingRelationsAsUnresolvableAttribute", IsCapCategory );
 
 CapJitAddTypeSignature( "SetOfGeneratingRelationsAsUnresolvableAttribute", [ IsCapCategory ],
   function ( input_types )
-
-    return CapJitDataTypeOfListOf( CapJitDataTypeOfNTupleOf( 2, CapJitDataTypeOfMorphismOfCategory( input_types[1].category ) ) );
-
+    local mor;
+    
+    mor := CapJitDataTypeOfMorphismOfCategory( input_types[1].category );
+    
+    return CapJitDataTypeOfListOf( CapJitDataTypeOfNTupleOf( 2, mor, mor ) );
+    
 end );
 
 ###################################
