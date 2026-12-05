@@ -110,6 +110,22 @@ InstallGlobalFunction( CAP_INTERNAL_CONSTRUCTOR_FOR_TERMINAL_CATEGORY,
         
     end, 1 );
     
+    ##
+    AddBasisOfExternalHom( T,
+      function( T, object_1, object_2 )
+        
+        return CapJitTypedExpression( [ ], cat -> CapJitDataTypeOfListOf( CapJitDataTypeOfMorphismOfCategory( cat ) ) );
+        
+    end );
+    
+    ##
+    AddCoefficientsOfMorphism( T,
+      function( T, morphism )
+        
+        return CapJitTypedExpression( [ ], cat -> CapJitDataTypeOfElementOfRing( CommutativeSemiringOfLinearCategory( cat ) ) );
+        
+    end );
+    
     return T;
     
 end ) );
@@ -258,6 +274,30 @@ InstallGlobalFunction( TerminalCategoryWithSingleObject, FunctionWithNamedArgume
     end );
     
     ##
+    AddSetOfGeneratingMorphismsOfCategory( T,
+      function( T )
+        
+        return CapJitTypedExpression( [ ], cat -> CapJitDataTypeOfListOf( CapJitDataTypeOfMorphismOfCategory( cat ) ) );
+        
+    end );
+    
+    ##
+    AddSetOfGeneratingRelationsOfCategory( T,
+      function( T )
+        
+        return CapJitTypedExpression( [ ], cat -> CapJitDataTypeOfListOf( CapJitDataTypeOfNTupleOf( 2, CapJitDataTypeOfMorphismOfCategory( cat ), CapJitDataTypeOfMorphismOfCategory( cat ) ) ) );
+        
+    end );
+    
+    ##
+    AddSetOfGeneratingLinearRelationsOfLinearCategory( T,
+      function( T )
+        
+        return CapJitTypedExpression( [ ], cat -> CapJitDataTypeOfListOf( CapJitDataTypeOfMorphismOfCategory( cat ) ) );
+        
+    end );
+    
+    ##
     AddMorphismsOfExternalHom( T,
       function( T, object_1, object_2 )
         
@@ -282,6 +322,26 @@ InstallMethodForCompilerForCAP( SetOfObjects,
   function( T )
     
     return SetOfObjectsOfCategory( T );
+    
+end );
+
+##
+InstallMethodForCompilerForCAP( SetOfGeneratingMorphisms,
+        [ IsCapTerminalCategoryWithSingleObject ],
+        
+  function( T )
+    
+    return SetOfGeneratingMorphismsOfCategory( T );
+    
+end );
+
+##
+InstallMethodForCompilerForCAP( SetOfGeneratingRelations,
+        [ IsCapTerminalCategoryWithSingleObject ],
+        
+  function( T )
+    
+    return SetOfGeneratingRelationsOfCategory( T );
     
 end );
 
